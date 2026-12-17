@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | SafeSchool</title>
+</head>
+<body>
+
+    <h1>Teacher Dashboard</h1>
+
+    <p>Welcome, {{ request.user.username }}!</p>
+
+    <h2>Student Attendance Management</h2>
+
+    {% if students %}
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Grade</th>
+                    <th>Parent</th>
+                    <th>Latest Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                    {% with latest_attendance=student.attendance_records.last %}
+                        <tr>
+                            <td>{{ student.student_id }}</td>
+                            <td>{{ student.first_name }} {{ student.last_name }}</td>
+                            <td>{{ student.grade }}</td>
+                            <td>{{ student.parent.username }}</td>
+
+                            <td>
+                                {% if latest_attendance %}
+                                    {{ latest_attendance.get_status_display }}
+                                {% else %}
+                                    No records yet
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <form method="POST"
+                                      action="{% url 'record_attendance' student.id 'arrived' %}">
+                                    {% csrf_token %}
+                                    <button type="submit">Arrived</button>
+                                </form>
+
+                                <form method="POST"
+                                      action="{% url 'record_attendance' student.id 'departed' %}">
+                                    {% csrf_token %}
+                                    <button type="submit">Departed</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endwith %}
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <p>No students registered yet.</p>
+    {% endif %}
+
+</body>
+</html>
