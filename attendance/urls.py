@@ -7,6 +7,10 @@ urlpatterns = [
         views.teacher_dashboard,
         name='teacher_dashboard'
     ),
+    path('parent/',
+         views.parent_dashboard,
+         name='parent_dashboard'
+    ),
     path(
         'record/<int:student_id>/<str:status>/',
         views.record_attendance,

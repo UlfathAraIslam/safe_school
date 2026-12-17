@@ -5,8 +5,7 @@ from students.models import Student
 from django.shortcuts import get_object_or_404, redirect
 from .models import Attendance
 from django.utils import timezone
-from django.db.models import Count
-from django.db.models import OuterRef, Subquery
+from django.db.models import Count, OuterRef, Subquery, Prefetch
 
 @login_required
 def teacher_dashboard(request):
@@ -80,3 +79,32 @@ def record_attendance(request, student_id, status):
     )
 
     return redirect('teacher_dashboard')
+
+@login_required
+def parent_dashboard(request):
+    if request.user.role != 'parent':
+        raise PermissionDenied
+
+    today = timezone.localdate()
+
+    students = Student.objects.filter(
+        parent=request.user
+    ).prefetch_related(
+        Prefetch(
+            'attendance_records',
+            queryset=Attendance.objects.filter(
+                recorded_at__date=today
+            ).order_by('-recorded_at', '-id'),
+            to_attr='today_attendance_records'
+        )
+    )
+
+    context = {
+        'students': students,
+    }
+
+    return render(
+        request,
+        'attendance/parent_dashboard.html',
+        context
+    )
