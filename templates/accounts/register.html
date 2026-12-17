@@ -1,0 +1,131 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | SafeSchool</title>
+
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+
+<body>
+
+    <main class="register-container">
+
+        <!-- Left Welcome Section -->
+        <section class="welcome-section">
+
+            <a href="#" class="brand">
+                <span class="brand-icon">S</span>
+                <span>SafeSchool</span>
+            </a>
+
+            <div class="welcome-content">
+                <span class="welcome-tag">SCHOOL MANAGEMENT PORTAL</span>
+
+                <h1>Building a safer connection between school and family.</h1>
+
+                <p>
+                    Stay connected with your school community
+                    and receive important student attendance updates.
+                </p>
+            </div>
+
+            <div class="welcome-footer">
+                Supporting a safer school community.
+            </div>
+
+        </section>
+
+
+        <!-- Right Registration Section -->
+        <section class="form-section">
+
+            <div class="register-card">
+
+                <div class="form-heading">
+                    <h2>Create your account</h2>
+                    <p>Join SafeSchool to get started.</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="error-message">
+                            {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="{{ form.username.id_for_label }}">Username</label>
+                        {{ form.username }}
+                        {% for error in form.username.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">Email address</label>
+                        {{ form.email }}
+                        {% for error in form.email.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.phone.id_for_label }}">Phone number</label>
+                        {{ form.phone }}
+                        {% for error in form.phone.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.password1.id_for_label }}">Password</label>
+                        {{ form.password1 }}
+                        {% for error in form.password1.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                        <small class="field-help">
+                            Use a strong password with at least 8 characters.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+                        {{ form.password2 }}
+                        {% for error in form.password2.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" class="register-button">
+                        Create account
+                    </button>
+
+                </form>
+
+                <div class="form-footer">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Sign in</a>
+                </div>
+
+                <div class="security-note">
+                    🔒 Your account information is securely protected.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
