@@ -1,71 +1,198 @@
 
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Dashboard | SafeSchool</title>
+
+    <link rel="stylesheet" href="{% static 'css/teacher_dashboard.css' %}">
 </head>
 <body>
 
-    <h1>Teacher Dashboard</h1>
+<div class="dashboard">
 
-    <p>Welcome, {{ request.user.username }}!</p>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">Safe<span>School</span></div>
 
-    <h2>Student Attendance Management</h2>
+        <p class="sidebar-label">MAIN MENU</p>
 
-    {% if students %}
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Student ID</th>
-                    <th>Name</th>
-                    <th>Grade</th>
-                    <th>Parent</th>
-                    <th>Latest Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+        <a href="{% url 'teacher_dashboard' %}" class="nav-link active">
+            Dashboard
+        </a>
 
-            <tbody>
-                {% for student in students %}
-                    {% with latest_attendance=student.attendance_records.last %}
+        <a href="#students" class="nav-link">
+            Student Attendance
+        </a>
+
+        <p class="sidebar-label">ACCOUNT</p>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="nav-link">
+                Logout
+            </button>
+        </form>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Teacher Portal</h2>
+
+            <div class="teacher-profile">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div>
+                    <p class="profile-name">{{ request.user.username }}</p>
+                    <p class="profile-role">Teacher</p>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="page-heading">
+            <h1>Teacher Dashboard</h1>
+            <p>Manage student attendance and monitor daily school activity.</p>
+        </section>
+
+
+<!-- Dashboard Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p class="stat-label">Total Students</p>
+                <h2 class="stat-value">{{ total_students }}</h2>
+                <p class="stat-note">Registered students</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Arrived Today</p>
+                <h2 class="stat-value">{{ arrived_today }}</h2>
+                <p class="stat-note">Arrival records today</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Departed Today</p>
+                <h2 class="stat-value">{{ departed_today }}</h2>
+                <p class="stat-note">Departure records today</p>
+            </div>
+
+        </section>
+
+
+
+        <!-- Student Attendance -->
+        <section class="student-section" id="students">
+
+            <div class="section-header">
+                <h2>Student Attendance</h2>
+                <p>Record student arrival and departure.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
                         <tr>
-                            <td>{{ student.student_id }}</td>
-                            <td>{{ student.first_name }} {{ student.last_name }}</td>
-                            <td>{{ student.grade }}</td>
-                            <td>{{ student.parent.username }}</td>
-
-                            <td>
-                                {% if latest_attendance %}
-                                    {{ latest_attendance.get_status_display }}
-                                {% else %}
-                                    No records yet
-                                {% endif %}
-                            </td>
-
-                            <td>
-                                <form method="POST"
-                                      action="{% url 'record_attendance' student.id 'arrived' %}">
-                                    {% csrf_token %}
-                                    <button type="submit">Arrived</button>
-                                </form>
-
-                                <form method="POST"
-                                      action="{% url 'record_attendance' student.id 'departed' %}">
-                                    {% csrf_token %}
-                                    <button type="submit">Departed</button>
-                                </form>
-                            </td>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Grade</th>
+                            <th>Parent</th>
+                            <th>Latest Status</th>
+                            <th>Actions</th>
                         </tr>
-                    {% endwith %}
-                {% endfor %}
-            </tbody>
-        </table>
+                    </thead>
 
-    {% else %}
-        <p>No students registered yet.</p>
-    {% endif %}
+                    <tbody>
+                        {% for student in students %}
+
+                            {% with latest_attendance=student.attendance_records.last %}
+
+                            <tr>
+                                <td class="student-id">
+                                    {{ student.student_id }}
+                                </td>
+
+                                <td class="student-name">
+                                    {{ student.first_name }} {{ student.last_name }}
+                                </td>
+
+                                <td>{{ student.grade }}</td>
+
+                                <td>{{ student.parent.username }}</td>
+
+                                <td>
+                                    {% if latest_attendance %}
+                                        {% if latest_attendance.status == 'arrived' %}
+                                            <span class="status status-arrived">
+                                                {{ latest_attendance.get_status_display }}
+                                            </span>
+                                        {% else %}
+                                            <span class="status status-departed">
+                                                {{ latest_attendance.get_status_display }}
+                                            </span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="status status-none">
+                                            No records yet
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="action-group">
+
+                                        <form method="POST"
+                                              action="{% url 'record_attendance' student.id 'arrived' %}"
+                                              class="action-form">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-arrived">
+                                                Arrived
+                                            </button>
+                                        </form>
+
+                                        <form method="POST"
+                                              action="{% url 'record_attendance' student.id 'departed' %}"
+                                              class="action-form">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-departed">
+                                                Departed
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+
+                            {% endwith %}
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    No students have been registered yet.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            © 2026 SafeSchool. Student Safety and Attendance Management.
+        </footer>
+
+    </main>
+</div>
 
 </body>
 </html>

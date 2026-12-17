@@ -3,25 +3,56 @@ from django.core.exceptions import PermissionDenied
 from django.shortcuts import render
 from students.models import Student
 from django.shortcuts import get_object_or_404, redirect
+from .models import Attendance
+from django.utils import timezone
+from django.db.models import Count
+from django.db.models import OuterRef, Subquery
 
 @login_required
 def teacher_dashboard(request):
-
     if request.user.role != 'teacher':
         raise PermissionDenied
-    
+
+    today = timezone.localdate()
+
+    latest_status = Attendance.objects.filter(
+        student=OuterRef('pk'),
+        recorded_at__date=today
+    ).order_by(
+        '-recorded_at',
+        '-id'
+    ).values('status')[:1]
+
     students = Student.objects.prefetch_related(
-    'attendance_records'
-    ).all()
+        'attendance_records'
+    ).annotate(
+        latest_status_today=Subquery(latest_status)
+    )
+
+    total_students = students.count()
+
+    arrived_today = students.filter(
+        latest_status_today='arrived'
+    ).count()
+
+    departed_today = students.filter(
+        latest_status_today='departed'
+    ).count()
+
+    context = {
+        'students': students,
+        'total_students': total_students,
+        'arrived_today': arrived_today,
+        'departed_today': departed_today,
+    }
 
     return render(
         request,
         'attendance/teacher_dashboard.html',
-        {'students': students}
+        context
     )
 
 
-from .models import Attendance
 
 
 @login_required
