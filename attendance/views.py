@@ -51,9 +51,6 @@ def teacher_dashboard(request):
         context
     )
 
-
-
-
 @login_required
 def record_attendance(request, student_id, status):
 
@@ -106,5 +103,30 @@ def parent_dashboard(request):
     return render(
         request,
         'attendance/parent_dashboard.html',
+        context
+    )
+
+@login_required
+def attendance_history(request):
+    if request.user.role != 'parent':
+        raise PermissionDenied
+
+    attendance_records = Attendance.objects.filter(
+        student__parent=request.user
+    ).select_related(
+        'student',
+        'recorded_by'
+    ).order_by(
+        '-recorded_at',
+        '-id'
+    )
+
+    context = {
+        'attendance_records': attendance_records,
+    }
+
+    return render(
+        request,
+        'attendance/attendance_history.html',
         context
     )

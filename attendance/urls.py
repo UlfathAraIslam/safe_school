@@ -16,4 +16,9 @@ urlpatterns = [
         views.record_attendance,
         name='record_attendance'
     ),
+    path(
+        'parent/attendance-history/',
+        views.attendance_history,
+        name='attendance_history'
+    ),
 ]

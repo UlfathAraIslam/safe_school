@@ -1,0 +1,94 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance History | SafeSchool</title>
+    <link rel="stylesheet" href="{% static 'css/attendance_history.css' %}">
+</head>
+<body>
+
+    <main class="history-container">
+
+        <header class="topbar">
+            <div>
+                <h1>Attendance History</h1>
+                <p class="page-description">
+                    Review your children's school arrival and departure records.
+                </p>
+            </div>
+
+            <a href="{% url 'parent_dashboard' %}" class="back-link">
+                ← Back to Dashboard
+            </a>
+        </header>
+
+        <section class="history-card">
+
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Recorded By</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in attendance_records %}
+                    <tr>
+                        <td>
+                            <span class="student-name">
+                                {{ record.student.first_name }}
+                                {{ record.student.last_name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if record.status == 'arrived' %}
+                                <span class="status status-arrived">
+                                    Arrived
+                                </span>
+                            {% else %}
+                                <span class="status status-departed">
+                                    Departed
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ record.recorded_at|date:"M d, Y" }}</td>
+
+                        <td>{{ record.recorded_at|date:"h:i A" }}</td>
+
+                        <td>
+                            {% if record.recorded_by %}
+                                {{ record.recorded_by.username }}
+                            {% else %}
+                                School Staff
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">
+                                No attendance history available yet.
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
