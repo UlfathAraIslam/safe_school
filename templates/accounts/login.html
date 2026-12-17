@@ -1,0 +1,122 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SafeSchool</title>
+
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <!-- Left Section -->
+        <section class="welcome-section">
+
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <span>SafeSchool</span>
+            </div>
+
+            <div class="welcome-content">
+                <span class="welcome-tag">SCHOOL MANAGEMENT PORTAL</span>
+
+                <h1>A safer way to stay connected with school.</h1>
+
+                <p>
+                    Stay informed about student attendance,
+                    arrival and departure with SafeSchool.
+                </p>
+            </div>
+
+            <div class="welcome-footer">
+                <p>Supporting a safer school community.</p>
+            </div>
+
+        </section>
+
+
+        <!-- Right Section -->
+        <section class="form-section">
+
+            <div class="login-card">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">S</div>
+                    <span>SafeSchool</span>
+                </div>
+
+                <div class="form-heading">
+                    <h2>Welcome back</h2>
+                    <p>Please sign in to access your account.</p>
+                </div>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="error-message">
+                            {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="{{ form.username.id_for_label }}">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                        {% for error in form.username.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.password.id_for_label }}">
+                            Password
+                        </label>
+
+                        {{ form.password }}
+
+                        {% for error in form.password.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    {% if next %}
+                        <input type="hidden" name="next" value="{{ next }}">
+                    {% endif %}
+
+                    <button type="submit" class="login-button">
+                        Sign in
+                    </button>
+
+                </form>
+
+                <div class="security-note">
+                    <span>🔒</span>
+                    <p>Your account information is securely protected.</p>
+                </div>
+
+                <div class="form-footer">
+                    © 2026 SafeSchool. All rights reserved.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
