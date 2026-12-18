@@ -1,0 +1,451 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SafeSchool | Connected Schools, Informed Parents</title>
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="{% url 'home' %}" class="logo">
+                <span class="logo-icon">S</span>
+                <span>Safe<span>School</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <div class="nav-buttons">
+                <a href="{% url 'login' %}" class="login-button">Log In</a>
+                <a href="{% url 'register' %}" class="primary-button">
+                    Get Started
+                </a>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    A SMARTER WAY TO STAY CONNECTED
+                </span>
+
+                <h1>
+                    Every school day,
+                    <span>connected and secure.</span>
+                </h1>
+
+                <p>
+                    Stay informed about your child's school attendance.
+                    SafeSchool connects teachers, parents, and schools
+                    through simple and reliable attendance updates.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="{% url 'register' %}" class="primary-button">
+                        Get Started <span>→</span>
+                    </a>
+
+                    <a href="#how-it-works" class="secondary-button">
+                        Learn More
+                    </a>
+
+                </div>
+
+                <div class="hero-trust">
+                    <span>✓</span>
+                    Simple attendance tracking
+                    <span>✓</span>
+                    Connected parents
+                </div>
+
+            </div>
+
+
+            <!-- HERO DASHBOARD PREVIEW -->
+            <div class="hero-visual">
+
+                <div class="dashboard-preview">
+
+                    <div class="preview-header">
+
+                        <div>
+                            <span class="preview-label">PARENT DASHBOARD</span>
+                            <h3>Welcome back!</h3>
+                        </div>
+
+                        <div class="preview-avatar">P</div>
+
+                    </div>
+
+
+                    <div class="preview-student">
+
+                        <div class="student-avatar">H</div>
+
+                        <div>
+                            <h4>Haruto Tanaka</h4>
+                            <p>Grade 4 · SS-001</p>
+                        </div>
+
+                        <span class="status-badge">Active</span>
+
+                    </div>
+
+
+                    <div class="preview-status">
+
+                        <div class="status-item">
+                            <span class="status-icon arrival">✓</span>
+                            <div>
+                                <strong>Arrived at School</strong>
+                                <small>Today's attendance</small>
+                            </div>
+                            <span class="status-time">08:15 AM</span>
+                        </div>
+
+                        <div class="status-item">
+                            <span class="status-icon notification">●</span>
+                            <div>
+                                <strong>Attendance Update</strong>
+                                <small>Notification received</small>
+                            </div>
+                            <span class="status-dot"></span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="preview-footer">
+                        <span>Attendance overview</span>
+                        <strong>View History →</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="floating-card">
+                    <span class="floating-icon">✓</span>
+                    <div>
+                        <strong>Attendance Updated</strong>
+                        <small>Parent notification created</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+
+                <span class="section-tag">WHAT WE OFFER</span>
+
+                <h2>
+                    Everything you need for a
+                    <span>safer school day.</span>
+                </h2>
+
+                <p>
+                    Simple tools that help schools manage attendance
+                    and keep parents connected with their children's
+                    school activities.
+                </p>
+
+            </div>
+
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon blue-icon">✓</div>
+                    <h3>Attendance Tracking</h3>
+                    <p>
+                        Teachers can easily record when students arrive
+                        at or depart from school.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon green-icon">🔔</div>
+                    <h3>Parent Notifications</h3>
+                    <p>
+                        Parents can view school arrival and departure
+                        updates through their personal dashboard.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon purple-icon">▤</div>
+                    <h3>Attendance History</h3>
+                    <p>
+                        Access attendance records and review
+                        your child's previous school activities.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon orange-icon">◎</div>
+                    <h3>Parent Dashboard</h3>
+                    <p>
+                        View your children's attendance information
+                        and recent school activity in one place.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon cyan-icon">▦</div>
+                    <h3>Teacher Dashboard</h3>
+                    <p>
+                        Manage student attendance and view
+                        daily attendance statistics.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon pink-icon">⚙</div>
+                    <h3>School Management</h3>
+                    <p>
+                        Manage student and user records through
+                        the school administration system.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS SECTION -->
+        <section class="how-section" id="how-it-works">
+
+            <div class="section-heading">
+
+                <span class="section-tag">HOW IT WORKS</span>
+
+                <h2>
+                    Three simple steps to stay
+                    <span>connected.</span>
+                </h2>
+
+                <p>
+                    SafeSchool makes attendance communication
+                    simple for teachers, parents, and schools.
+                </p>
+
+            </div>
+
+
+            <div class="steps-container">
+
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">👩‍🏫</div>
+                    <h3>Teacher Records Attendance</h3>
+                    <p>
+                        Teachers select a student and record
+                        their arrival or departure from school.
+                    </p>
+                </div>
+
+                <div class="step-connector">→</div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">🔔</div>
+                    <h3>Parent Gets an Update</h3>
+                    <p>
+                        A notification is created in the parent's
+                        SafeSchool dashboard.
+                    </p>
+                </div>
+
+                <div class="step-connector">→</div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">📱</div>
+                    <h3>Parent Checks Activity</h3>
+                    <p>
+                        Parents can view attendance updates
+                        and check their child's attendance history.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+
+            <div class="about-content">
+
+                <span class="section-tag">ABOUT SAFESCHOOL</span>
+
+                <h2>
+                    Bringing schools and
+                    <span>families closer.</span>
+                </h2>
+
+                <p>
+                    SafeSchool is a student attendance and parent
+                    communication platform designed to make school-day
+                    updates easier to manage.
+                </p>
+
+                <p>
+                    Our goal is to help teachers record student arrival
+                    and departure, while giving parents a convenient
+                    way to stay informed about important attendance activity.
+                </p>
+
+                <a href="{% url 'register' %}" class="primary-button">
+                    Join SafeSchool <span>→</span>
+                </a>
+
+            </div>
+
+
+            <div class="about-visual">
+
+                <div class="about-main-card">
+
+                    <div class="about-symbol">S</div>
+
+                    <h3>SafeSchool</h3>
+
+                    <p>Connected schools. Informed parents.</p>
+
+                    <div class="about-stat-row">
+
+                        <div>
+                            <strong>01</strong>
+                            <span>Arrival</span>
+                        </div>
+
+                        <div>
+                            <strong>02</strong>
+                            <span>Updates</span>
+                        </div>
+
+                        <div>
+                            <strong>03</strong>
+                            <span>History</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="cta-section">
+
+            <span class="section-tag">GET STARTED TODAY</span>
+
+            <h2>Stay connected to every school day.</h2>
+
+            <p>
+                Join SafeSchool and make school attendance updates
+                easier to follow.
+            </p>
+
+            <a href="{% url 'register' %}" class="cta-button">
+                Create Your Account →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="{% url 'home' %}" class="logo">
+                    <span class="logo-icon">S</span>
+                    <span>Safe<span>School</span></span>
+                </a>
+
+                <p>
+                    Making school attendance communication
+                    simpler for families and schools.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>Explore</h4>
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>Account</h4>
+
+                <a href="{% url 'login' %}">Log In</a>
+                <a href="{% url 'register' %}">Register</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 SafeSchool. All rights reserved.</p>
+
+            <p>Built to keep school communities connected.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
