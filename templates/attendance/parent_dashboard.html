@@ -85,6 +85,119 @@
 
         </section>
 
+        
+        <section class="notification-center">
+
+            <!-- Navy Header -->
+            <div class="nc-header">
+
+                <div class="nc-header-content">
+                    <span class="nc-eyebrow">SAFESCHOOL · PARENT PORTAL</span>
+
+                    <h2>Activity &amp; Updates</h2>
+
+                    <p>Stay informed about your child's school day.</p>
+                </div>
+
+                <div class="nc-unread-box">
+                    <span class="nc-unread-number">{{ unread_count }}</span>
+                    <span class="nc-unread-label">UNREAD</span>
+                </div>
+
+            </div>
+
+            <!-- Activity Body -->
+            <div class="nc-body">
+
+                <div class="nc-section-heading">
+                    <h3>Recent activity</h3>
+                    <span class="nc-today">Today</span>
+                </div>
+
+                <!-- Notification List -->
+                <div class="nc-notification-list">
+
+                    {% for notification in notifications %}
+
+                        <div class="nc-notification
+                            {% if notification.attendance.status == 'arrived' %}
+                                nc-arrival
+                            {% else %}
+                                nc-departure
+                            {% endif %}">
+
+                            <!-- Icon -->
+                            <div class="nc-notification-icon">
+                                {% if notification.attendance.status == 'arrived' %}
+                                    <span>↪</span>
+                                {% else %}
+                                    <span>⇥</span>
+                                {% endif %}
+                            </div>
+
+                            <!-- Notification Information -->
+                            <div class="nc-notification-info">
+
+                                <h4>
+                                    {{ notification.student.first_name }}
+                                    {{ notification.student.last_name }}
+                                </h4>
+
+                                {% if notification.attendance.status == 'arrived' %}
+
+                                    <strong class="nc-event-arrival">
+                                        SCHOOL ARRIVAL
+                                    </strong>
+
+                                    <p>
+                                        Arrived at school ·
+                                        {{ notification.attendance.recorded_at|date:"h:i A" }}
+                                    </p>
+
+                                {% else %}
+
+                                    <strong class="nc-event-departure">
+                                        SCHOOL DEPARTURE
+                                    </strong>
+
+                                    <p>
+                                        Departed from school ·
+                                        {{ notification.attendance.recorded_at|date:"h:i A" }}
+                                    </p>
+
+                                {% endif %}
+
+                            </div>
+
+                            <!-- Read Status -->
+                            <div class="nc-notification-status">
+
+                                {% if not notification.is_read %}
+                                    <span class="nc-new">NEW</span>
+                                {% else %}
+                                    <span class="nc-read">READ</span>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="nc-empty">
+                            <h4>No recent activity</h4>
+                            <p>School attendance updates will appear here.</p>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
 
         <!-- Children Section -->
         <section id="children">

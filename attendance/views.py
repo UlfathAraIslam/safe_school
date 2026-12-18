@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, redirect
 from .models import Attendance
 from django.utils import timezone
 from django.db.models import Count, OuterRef, Subquery, Prefetch
+from notifications.models import Notification
 
 @login_required
 def teacher_dashboard(request):
@@ -69,10 +70,16 @@ def record_attendance(request, student_id, status):
     if latest_attendance and latest_attendance.status == status:
         return redirect('teacher_dashboard')
 
-    Attendance.objects.create(
+    attendance = Attendance.objects.create(
+    student=student,
+    status=status,
+    recorded_by=request.user
+)
+    Notification.objects.create(
+        parent=student.parent,
         student=student,
-        status=status,
-        recorded_by=request.user
+        attendance=attendance,
+        message=f"{student.first_name} {status} school."
     )
 
     return redirect('teacher_dashboard')
@@ -95,9 +102,20 @@ def parent_dashboard(request):
             to_attr='today_attendance_records'
         )
     )
+    
+    notifications = request.user.notifications.select_related(
+        'student',
+        'attendance'
+    ).order_by('-created_at')[:10]
+
+    unread_count = request.user.notifications.filter(
+        is_read=False
+    ).count()
 
     context = {
         'students': students,
+        'notifications': notifications,
+        'unread_count': unread_count,
     }
 
     return render(
