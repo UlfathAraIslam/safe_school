@@ -56,4 +56,9 @@ urlpatterns = [
         views.school_admin_settings,
         name='school_admin_settings'
         ),
+    path(
+        'school-admin/teachers/add/',
+        views.add_teacher,
+        name='add_teacher'
+        ),
 ]

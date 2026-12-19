@@ -8,6 +8,7 @@ from django.utils import timezone
 from django.db.models import Count, OuterRef, Subquery, Prefetch
 from notifications.models import Notification
 from accounts.models import User
+from django.contrib import messages
 
 @login_required
 def teacher_dashboard(request):
@@ -152,6 +153,8 @@ def attendance_history(request):
 
 @login_required
 def school_admin_dashboard(request):
+    print("Logged-in user:", request.user.username)
+    print("User role:", request.user.role)
 
     if request.user.role != 'school_admin':
         raise PermissionDenied
@@ -343,3 +346,31 @@ def school_admin_settings(request):
         'attendance/school_admin_settings.html',
         context
     )
+
+@login_required
+def add_teacher(request):
+    if request.user.role != 'school_admin':
+        raise PermissionDenied
+
+    if request.method == 'POST':
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+
+        if not username or not email or not password:
+            messages.error(request, 'All fields are required.')
+
+        elif User.objects.filter(username=username).exists():
+            messages.error(request, 'Username already exists.')
+
+        else:
+            User.objects.create_user(
+                username=username,
+                email=email,
+                password=password,
+                role='teacher'
+            )
+            messages.success(request, 'Teacher account created successfully!')
+            return redirect('manage_teachers')
+
+    return redirect('manage_teachers')

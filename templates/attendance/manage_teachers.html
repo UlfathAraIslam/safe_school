@@ -42,6 +42,70 @@
 
     </section>
 
+    <!-- Create Teacher Account -->
+    <section class="student-table-section">
+
+        <div class="table-heading">
+            <div>
+                <h2>Create Teacher Account</h2>
+                <p>Add a new teacher to SafeSchool.</p>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'add_teacher' %}">
+            {% csrf_token %}
+
+            <div class="settings-info">
+
+                <div class="settings-row">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter username"
+                        required
+                    >
+                </div>
+
+                <div class="settings-row">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter email address"
+                        required
+                    >
+                </div>
+
+                <div class="settings-row">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="settings-link">
+                + Create Teacher Account
+            </button>
+
+        </form>
+
+    </section>
+
     <!-- Teacher Table -->
     <section class="student-table-section">
 
