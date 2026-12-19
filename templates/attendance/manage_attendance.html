@@ -1,0 +1,176 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management | SafeSchool</title>
+
+    <link rel="stylesheet" href="{% static 'css/manage_students.css' %}">
+</head>
+
+<body>
+
+<div class="students-page">
+
+    <!-- Header -->
+    <header class="page-header">
+        <div>
+            <a href="{% url 'school_admin_dashboard' %}" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <h1>Attendance Management</h1>
+            <p>Monitor student arrival and departure records across your school.</p>
+        </div>
+    </header>
+
+    <!-- Summary -->
+    <section class="student-summary">
+
+        <div class="summary-card">
+            <span>Total Attendance Records</span>
+            <h2>{{ attendance_records|length }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Record Type</span>
+            <h2>All Records</h2>
+        </div>
+
+    </section>
+
+    <!-- Attendance Table -->
+    <section class="student-table-section">
+
+        <div class="table-heading">
+
+            <div>
+                <h2>All Attendance Records</h2>
+                <p>Student attendance history and activity</p>
+            </div>
+
+            <input
+                type="search"
+                id="attendanceSearch"
+                placeholder="Search attendance..."
+            >
+
+        </div>
+
+        <div class="table-container">
+
+            <table id="attendanceTable">
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Grade</th>
+                        <th>Parent</th>
+                        <th>Status</th>
+                        <th>Recorded At</th>
+                        <th>Recorded By</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in attendance_records %}
+
+                    <tr>
+
+                        <td>
+                            <span class="student-id">
+                                {{ record.student.student_id }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ record.student.first_name }}
+                                {{ record.student.last_name }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="grade-badge">
+                                {{ record.student.grade }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ record.student.parent.username }}
+                        </td>
+
+                        <td>
+                            {% if record.status == 'arrived' %}
+                                <span class="grade-badge">Arrived</span>
+                            {% else %}
+                                <span class="student-id">Departed</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ record.recorded_at|date:"M d, Y - h:i A" }}
+                        </td>
+
+                        <td>
+                            {% if record.recorded_by %}
+                                {{ record.recorded_by.username }}
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            No attendance records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer class="page-footer">
+        © 2026 SafeSchool. School Administration Portal.
+    </footer>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("attendanceSearch");
+    const tableRows = document.querySelectorAll("#attendanceTable tbody tr");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase();
+
+        tableRows.forEach(row => {
+
+            const rowText = row.textContent.toLowerCase();
+
+            row.style.display = rowText.includes(searchValue)
+                ? ""
+                : "none";
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

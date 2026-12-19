@@ -21,4 +21,39 @@ urlpatterns = [
         views.attendance_history,
         name='attendance_history'
     ),
+    path(
+        'school-admin/',
+        views.school_admin_dashboard,
+        name='school_admin_dashboard'
+        ),
+    path(
+        'school-admin/students/',
+        views.manage_students,
+        name='manage_students'
+        ),
+    path(
+        'school-admin/teachers/',
+        views.manage_teachers,
+        name='manage_teachers'
+        ),
+    path(
+        'school-admin/parents/',
+        views.manage_parents,
+        name='manage_parents'
+        ),
+    path(
+        'school-admin/attendance/',
+        views.manage_attendance,
+        name='manage_attendance'
+        ),
+    path(
+        'school-admin/reports/',
+        views.attendance_reports,
+        name='attendance_reports'
+        ),
+    path(
+        'school-admin/settings/',
+        views.school_admin_settings,
+        name='school_admin_settings'
+        ),
 ]

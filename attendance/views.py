@@ -7,6 +7,7 @@ from .models import Attendance
 from django.utils import timezone
 from django.db.models import Count, OuterRef, Subquery, Prefetch
 from notifications.models import Notification
+from accounts.models import User
 
 @login_required
 def teacher_dashboard(request):
@@ -146,5 +147,199 @@ def attendance_history(request):
     return render(
         request,
         'attendance/attendance_history.html',
+        context
+    )
+
+@login_required
+def school_admin_dashboard(request):
+
+    if request.user.role != 'school_admin':
+        raise PermissionDenied
+
+    today = timezone.localdate()
+
+    total_students = Student.objects.count()
+
+    total_teachers = User.objects.filter(
+        role='teacher'
+    ).count()
+
+    total_parents = User.objects.filter(
+        role='parent'
+    ).count()
+
+    today_attendance = Attendance.objects.filter(
+        recorded_at__date=today
+    )
+
+    arrived_today = today_attendance.filter(
+        status='arrived'
+    ).count()
+
+    departed_today = today_attendance.filter(
+        status='departed'
+    ).count()
+
+    context = {
+        'total_students': total_students,
+        'total_teachers': total_teachers,
+        'total_parents': total_parents,
+        'arrived_today': arrived_today,
+        'departed_today': departed_today,
+        'today': today,
+    }
+
+    return render(
+        request,
+        'attendance/school_admin_dashboard.html',
+        context
+    )
+
+@login_required
+def manage_students(request):
+
+    if request.user.role != 'school_admin':
+        raise PermissionDenied
+
+    students = Student.objects.select_related(
+        'parent'
+    ).order_by('student_id')
+
+    context = {
+        'students': students,
+    }
+
+    return render(
+        request,
+        'attendance/manage_students.html',
+        context
+    )
+
+
+@login_required
+def manage_teachers(request):
+
+    if request.user.role != 'school_admin':
+        raise PermissionDenied
+
+    teachers = User.objects.filter(
+        role='teacher'
+    ).order_by('username')
+
+    context = {
+        'teachers': teachers,
+    }
+
+    return render(
+        request,
+        'attendance/manage_teachers.html',
+        context
+    )
+
+
+@login_required
+def manage_parents(request):
+
+    if request.user.role != 'school_admin':
+        raise PermissionDenied
+
+    parents = User.objects.filter(
+        role='parent'
+    ).order_by('username')
+
+    context = {
+        'parents': parents,
+    }
+
+    return render(
+        request,
+        'attendance/manage_parents.html',
+        context
+    )
+
+
+@login_required
+def manage_attendance(request):
+
+    if request.user.role != 'school_admin':
+        raise PermissionDenied
+
+    attendance_records = Attendance.objects.select_related(
+        'student',
+        'student__parent',
+        'recorded_by'
+    ).order_by(
+        '-recorded_at',
+        '-id'
+    )
+
+    context = {
+        'attendance_records': attendance_records,
+    }
+
+    return render(
+        request,
+        'attendance/manage_attendance.html',
+        context
+    )
+
+
+@login_required
+def attendance_reports(request):
+
+    if request.user.role != 'school_admin':
+        raise PermissionDenied
+
+    today = timezone.localdate()
+
+    total_students = Student.objects.count()
+
+    today_records = Attendance.objects.filter(
+        recorded_at__date=today
+    )
+
+    arrived_today = today_records.filter(
+        status='arrived'
+    ).count()
+
+    departed_today = today_records.filter(
+        status='departed'
+    ).count()
+
+    total_records = Attendance.objects.count()
+    
+    recent_records = Attendance.objects.select_related(
+    'student',
+    'recorded_by'
+    ).order_by('-recorded_at')[:10]
+
+    context = {
+        'total_students': total_students,
+        'arrived_today': arrived_today,
+        'departed_today': departed_today,
+        'total_records': total_records,
+        'today': today,
+        'recent_records': recent_records,
+    }
+
+    return render(
+        request,
+        'attendance/attendance_reports.html',
+        context
+    )
+
+@login_required
+def school_admin_settings(request):
+
+    if request.user.role != 'school_admin':
+        raise PermissionDenied
+
+    context = {
+        'admin': request.user,
+    }
+
+    return render(
+        request,
+        'attendance/school_admin_settings.html',
         context
     )

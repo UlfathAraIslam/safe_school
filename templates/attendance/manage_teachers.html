@@ -1,0 +1,155 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Teachers | SafeSchool</title>
+
+    <link rel="stylesheet" href="{% static 'css/manage_students.css' %}">
+</head>
+
+<body>
+
+<div class="students-page">
+
+    <!-- Header -->
+    <header class="page-header">
+        <div>
+            <a href="{% url 'school_admin_dashboard' %}" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <h1>Teacher Management</h1>
+            <p>View and manage teacher information across your school.</p>
+        </div>
+    </header>
+
+    <!-- Summary -->
+    <section class="student-summary">
+
+        <div class="summary-card">
+            <span>Total Teachers</span>
+            <h2>{{ teachers|length }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Account Type</span>
+            <h2>Teachers</h2>
+        </div>
+
+    </section>
+
+    <!-- Teacher Table -->
+    <section class="student-table-section">
+
+        <div class="table-heading">
+
+            <div>
+                <h2>All Teachers</h2>
+                <p>Teacher directory and account information</p>
+            </div>
+
+            <input
+                type="search"
+                id="teacherSearch"
+                placeholder="Search teachers..."
+            >
+
+        </div>
+
+        <div class="table-container">
+
+            <table id="teachersTable">
+
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Email Address</th>
+                        <th>Phone Number</th>
+                        <th>Account Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for teacher in teachers %}
+
+                    <tr>
+
+                        <td>
+                            <span class="student-id">
+                                {{ teacher.username }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ teacher.get_full_name|default:"Not provided" }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ teacher.email|default:"Not provided" }}
+                        </td>
+
+                        <td>
+                            {{ teacher.phone|default:"Not provided" }}
+                        </td>
+
+                        <td>
+                            {% if teacher.is_active %}
+                                <span class="grade-badge">Active</span>
+                            {% else %}
+                                <span class="action-label">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No teachers have been registered yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer class="page-footer">
+        © 2026 SafeSchool. School Administration Portal.
+    </footer>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("teacherSearch");
+    const tableRows = document.querySelectorAll("#teachersTable tbody tr");
+
+    searchInput.addEventListener("input", function () {
+        const searchValue = this.value.toLowerCase();
+
+        tableRows.forEach(row => {
+            const rowText = row.textContent.toLowerCase();
+
+            row.style.display = rowText.includes(searchValue)
+                ? ""
+                : "none";
+        });
+    });
+</script>
+
+</body>
+</html>

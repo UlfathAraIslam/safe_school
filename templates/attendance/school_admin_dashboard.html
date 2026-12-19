@@ -1,0 +1,297 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Admin Dashboard | SafeSchool</title>
+
+    <link rel="stylesheet" href="{% static 'css/school_admin_dashboard.css' %}">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="{% url 'home' %}" class="logo">
+            <span class="logo-icon">S</span>
+            <span>Safe<span>School</span></span>
+        </a>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'school_admin_dashboard' %}" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="students" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+            <a href="teachers" class="nav-link">
+                <span class="nav-icon">♧</span>
+                Teachers
+            </a>
+
+            <a href="parents" class="nav-link">
+                <span class="nav-icon">♧</span>
+                Parents
+            </a>
+
+            <a href="attendance" class="nav-link">
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label management-label">MANAGEMENT</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="reports" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Reports
+            </a>
+
+            <a href="settings" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+                <div class="profile-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div class="profile-info">
+                    <strong>{{ request.user.username }}</strong>
+                    <span>School Administrator</span>
+                </div>
+            </div>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    <span>↪</span> Log Out
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <span class="breadcrumb">School Administration /</span>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="today-date">
+                    <span>◷</span>
+                    {{ today|date:"F d, Y" }}
+                </div>
+
+                <div class="topbar-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+                <h1>Welcome back, {{ request.user.username }}!</h1>
+
+                <p>
+                    Here's what's happening across your school today.
+                    Manage your school activities from one place.
+                </p>
+            </div>
+
+            <div class="welcome-icon">🏫</div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon students-icon">♙</div>
+                    <span class="stat-label">STUDENTS</span>
+                </div>
+
+                <h2>{{ total_students }}</h2>
+
+                <p>Total registered students</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon teachers-icon">♧</div>
+                    <span class="stat-label">TEACHERS</span>
+                </div>
+
+                <h2>{{ total_teachers }}</h2>
+
+                <p>Total registered teachers</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon parents-icon">♧</div>
+                    <span class="stat-label">PARENTS</span>
+                </div>
+
+                <h2>{{ total_parents }}</h2>
+
+                <p>Total registered parents</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ATTENDANCE OVERVIEW -->
+        <section class="attendance-section" id="attendance">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="section-subtitle">DAILY OVERVIEW</span>
+                    <h3>Today's Attendance</h3>
+                </div>
+
+                <span class="date-badge">Today</span>
+
+            </div>
+
+
+            <div class="attendance-grid">
+
+                <div class="attendance-card">
+
+                    <div class="attendance-icon arrived-icon">✓</div>
+
+                    <div>
+                        <span>Arrived Today</span>
+                        <h2>{{ arrived_today }}</h2>
+                        <p>Arrival records</p>
+                    </div>
+
+                </div>
+
+
+                <div class="attendance-card">
+
+                    <div class="attendance-icon departed-icon">↗</div>
+
+                    <div>
+                        <span>Departed Today</span>
+                        <h2>{{ departed_today }}</h2>
+                        <p>Departure records</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACCESS -->
+        <section class="quick-access-section">
+
+            <div class="section-header">
+                <div>
+                    <span class="section-subtitle">ADMINISTRATION</span>
+                    <h3>Quick Access</h3>
+                </div>
+            </div>
+
+
+            <div class="quick-access-grid">
+
+                <a href="students" class="quick-card">
+                    <div class="quick-icon students-icon">♙</div>
+                    <h4>Manage Students</h4>
+                    <p>View and manage student records.</p>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+
+                <a href="teachers" class="quick-card">
+                    <div class="quick-icon teachers-icon">♧</div>
+                    <h4>Manage Teachers</h4>
+                    <p>View and manage teacher accounts.</p>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+
+                <a href="parents" class="quick-card">
+                    <div class="quick-icon parents-icon">♧</div>
+                    <h4>Manage Parents</h4>
+                    <p>View registered parent accounts.</p>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+
+                <a href="reports" class="quick-card">
+                    <div class="quick-icon reports-icon">▤</div>
+                    <h4>Attendance Reports</h4>
+                    <p>Review school attendance activity.</p>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p>© 2026 SafeSchool. All rights reserved.</p>
+            <p>School Administration Portal</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

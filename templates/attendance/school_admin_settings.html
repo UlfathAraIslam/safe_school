@@ -1,0 +1,133 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | SafeSchool</title>
+
+    <link rel="stylesheet" href="{% static 'css/manage_students.css' %}">
+</head>
+
+<body>
+
+<div class="students-page">
+
+    <header class="page-header">
+        <div>
+            <h1>Settings</h1>
+            <p>Manage your school administration information.</p>
+        </div>
+
+        <a href="{% url 'school_admin_dashboard' %}">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <!-- ADMIN PROFILE -->
+
+    <section class="student-table-section">
+
+        <div class="table-heading">
+            <h2>Administrator Profile</h2>
+            <p>Your current administrator account information.</p>
+        </div>
+
+        <div class="settings-info">
+
+            <div class="settings-row">
+                <span>Username</span>
+                <strong>{{ admin.username }}</strong>
+            </div>
+
+            <div class="settings-row">
+                <span>Full Name</span>
+                <strong>{{ admin.get_full_name|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="settings-row">
+                <span>Email Address</span>
+                <strong>{{ admin.email|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="settings-row">
+                <span>Phone Number</span>
+                <strong>{{ admin.phone|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="settings-row">
+                <span>Account Role</span>
+                <strong>School Administrator</strong>
+            </div>
+
+            <div class="settings-row">
+                <span>Account Status</span>
+                <span class="status-badge active">Active</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECURITY -->
+
+    <section class="student-table-section">
+
+        <div class="table-heading">
+            <h2>Account Security</h2>
+            <p>Information about your account security.</p>
+        </div>
+
+        <div class="settings-info">
+
+            <div class="settings-row">
+                <span>Password</span>
+                <strong>••••••••••••</strong>
+            </div>
+
+            <div class="settings-row">
+                <span>Password Management</span>
+                <strong>Contact your system administrator</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SYSTEM INFORMATION -->
+
+    <section class="student-table-section">
+
+        <div class="table-heading">
+            <h2>System Information</h2>
+            <p>SafeSchool platform details.</p>
+        </div>
+
+        <div class="settings-info">
+
+            <div class="settings-row">
+                <span>Platform Name</span>
+                <strong>SafeSchool</strong>
+            </div>
+
+            <div class="settings-row">
+                <span>Platform Type</span>
+                <strong>School Attendance Management System</strong>
+            </div>
+
+            <div class="settings-row">
+                <span>Access Level</span>
+                <strong>School Administrator</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

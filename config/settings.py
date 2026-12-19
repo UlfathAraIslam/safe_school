@@ -145,5 +145,5 @@ MAILERS = {
 
 AUTH_USER_MODEL = 'accounts.User'
 LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL ='/admin'
+LOGIN_REDIRECT_URL ='/attendance/school-admin'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
