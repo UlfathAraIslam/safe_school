@@ -61,4 +61,9 @@ urlpatterns = [
         views.add_teacher,
         name='add_teacher'
         ),
+    path(
+        'school-admin/parents/register/',
+        views.register_parent,
+        name='register_parent'
+        ),
 ]

@@ -1,0 +1,121 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student | SafeSchool</title>
+
+    <link rel="stylesheet" href="{% static 'css/add_student.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <header class="topbar">
+        <a href="{% url 'manage_students' %}" class="back-link">
+            ← Back to Students
+        </a>
+        <div class="brand">Safe<span>School</span></div>
+        <div class="admin-label">School Admin</div>
+    </header>
+
+    <main class="content">
+
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">STUDENT MANAGEMENT</p>
+                <h1>Add New Student</h1>
+                <p class="subtitle">
+                    Register a student and connect them to their parent account.
+                </p>
+            </div>
+        </div>
+
+        <section class="form-card">
+
+            <div class="card-heading">
+                <div class="icon-box">＋</div>
+                <div>
+                    <h2>Student Information</h2>
+                    <p>Enter the student's details below.</p>
+                </div>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="error-message">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="{{ form.parent.id_for_label }}">Parent Account *</label>
+                        {{ form.parent }}
+                        {{ form.parent.errors }}
+                        <small>Select the registered parent of this student.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.first_name.id_for_label }}">First Name *</label>
+                        {{ form.first_name }}
+                        {{ form.first_name.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.last_name.id_for_label }}">Last Name *</label>
+                        {{ form.last_name }}
+                        {{ form.last_name.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.student_id.id_for_label }}">Student ID *</label>
+                        {{ form.student_id }}
+                        {{ form.student_id.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.grade.id_for_label }}">Grade / Class *</label>
+                        {{ form.grade }}
+                        {{ form.grade.errors }}
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="{{ form.date_of_birth.id_for_label }}">Date of Birth *</label>
+                        {{ form.date_of_birth }}
+                        {{ form.date_of_birth.errors }}
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'manage_students' %}" class="cancel-button">
+                        Cancel
+                    </a>
+                    <button type="submit" class="save-button">
+                        Save Student →
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <p class="footer-note">
+            SafeSchool · Student Management System
+        </p>
+
+    </main>
+
+</div>
+
+</body>
+</html>

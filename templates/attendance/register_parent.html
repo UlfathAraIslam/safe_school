@@ -1,0 +1,225 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register New Parent | SafeSchool</title>
+
+    <link rel="stylesheet" href="{% static 'css/register_parent.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- Top Navigation -->
+    <header class="topbar">
+
+        <a href="{% url 'manage_parents' %}" class="back-link">
+            ← Back to Parents
+        </a>
+
+        <div class="brand">
+            Safe<span>School</span>
+        </div>
+
+        <div class="admin-label">
+            School Admin
+        </div>
+
+    </header>
+
+
+    <main class="content">
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+
+            <div>
+                <p class="eyebrow">PARENT MANAGEMENT</p>
+
+                <h1>Register New Parent</h1>
+
+                <p class="subtitle">
+                    Create a parent account to give families access
+                    to their children's school information.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Registration Card -->
+        <section class="form-card">
+
+            <div class="card-heading">
+
+                <div class="icon-box">
+                    <span>＋</span>
+                </div>
+
+                <div>
+                    <h2>Parent Account Information</h2>
+
+                    <p>
+                        Enter the parent's personal and account details.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="error-message">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+
+                <div class="section-label">
+                    PERSONAL INFORMATION
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="{{ form.first_name.id_for_label }}">
+                            First Name
+                        </label>
+
+                        {{ form.first_name }}
+                        {{ form.first_name.errors }}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.last_name.id_for_label }}">
+                            Last Name
+                        </label>
+
+                        {{ form.last_name }}
+                        {{ form.last_name.errors }}
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            Email Address
+                        </label>
+
+                        {{ form.email }}
+                        {{ form.email.errors }}
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="{{ form.phone.id_for_label }}">
+                            Phone Number
+                        </label>
+
+                        {{ form.phone }}
+                        {{ form.phone.errors }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="section-divider"></div>
+
+
+                <div class="section-label">
+                    LOGIN INFORMATION
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="{{ form.username.id_for_label }}">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+                        {{ form.username.errors }}
+
+                        <small>
+                            The parent will use this username to log in.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.password1.id_for_label }}">
+                            Password
+                        </label>
+
+                        {{ form.password1 }}
+                        {{ form.password1.errors }}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.password2.id_for_label }}">
+                            Confirm Password
+                        </label>
+
+                        {{ form.password2 }}
+                        {{ form.password2.errors }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <a href="{% url 'manage_parents' %}" class="cancel-button">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="save-button">
+                        Create Parent Account →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <p class="footer-note">
+            SafeSchool · Secure School Management System
+        </p>
+
+    </main>
+
+</div>
+
+</body>
+</html>

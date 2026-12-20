@@ -17,14 +17,20 @@
 
     <!-- Header -->
     <header class="page-header">
+
         <div>
             <a href="{% url 'school_admin_dashboard' %}" class="back-link">
                 ← Back to Dashboard
             </a>
-
+    
             <h1>Parent Management</h1>
             <p>View registered parents and their account information.</p>
         </div>
+    
+        <a href="{% url 'register_parent' %}" class="add-button">
+            + Add New Parent
+        </a>
+
     </header>
 
     <!-- Summary -->

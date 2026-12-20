@@ -9,6 +9,8 @@ from django.db.models import Count, OuterRef, Subquery, Prefetch
 from notifications.models import Notification
 from accounts.models import User
 from django.contrib import messages
+from accounts.forms import ParentRegistrationForm
+from accounts.forms import TeacherRegistrationForm
 
 @login_required
 def teacher_dashboard(request):
@@ -374,3 +376,59 @@ def add_teacher(request):
             return redirect('manage_teachers')
 
     return redirect('manage_teachers')
+
+@login_required
+def register_parent(request):
+
+    if request.user.role != 'school_admin':
+        raise PermissionDenied
+
+    if request.method == 'POST':
+        form = ParentRegistrationForm(request.POST)
+
+        if form.is_valid():
+            parent = form.save()
+
+            messages.success(
+                request,
+                f'Parent account for {parent.username} created successfully!'
+            )
+
+            return redirect('manage_parents')
+
+    else:
+        form = ParentRegistrationForm()
+
+    return render(
+        request,
+        'attendance/register_parent.html',
+        {'form': form}
+    )
+
+
+@login_required
+def add_teacher(request):
+    if request.user.role != 'school_admin':
+        raise PermissionDenied
+
+    if request.method == 'POST':
+        form = TeacherRegistrationForm(request.POST)
+
+        if form.is_valid():
+            teacher = form.save()
+
+            messages.success(
+                request,
+                f'Teacher account for {teacher.username} created successfully!'
+            )
+
+            return redirect('manage_teachers')
+
+    else:
+        form = TeacherRegistrationForm()
+
+    return render(
+        request,
+        'attendance/add_teacher.html',
+        {'form': form}
+    )

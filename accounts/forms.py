@@ -37,3 +37,63 @@ class UserRegistrationForm(UserCreationForm):
             'class': 'form-input',
             'placeholder': 'Confirm your password',
         })
+
+class ParentRegistrationForm(UserCreationForm):
+
+    class Meta:
+        model = User
+        fields = [
+            'username',
+            'first_name',
+            'last_name',
+            'email',
+            'phone',
+        ]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field in self.fields.values():
+            field.widget.attrs.update({
+                'class': 'form-input',
+            })
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+
+        user.role = User.Role.PARENT
+
+        if commit:
+            user.save()
+
+        return user
+
+
+class TeacherRegistrationForm(UserCreationForm):
+
+    class Meta:
+        model = User
+        fields = [
+            'username',
+            'first_name',
+            'last_name',
+            'email',
+            'phone',
+        ]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field in self.fields.values():
+            field.widget.attrs.update({
+                'class': 'form-input'
+            })
+
+    def save(self, commit=True):
+        teacher = super().save(commit=False)
+        teacher.role = User.Role.TEACHER
+
+        if commit:
+            teacher.save()
+
+        return teacher

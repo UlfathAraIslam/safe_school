@@ -1,0 +1,120 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Teacher | SafeSchool</title>
+
+    <link rel="stylesheet" href="{% static 'css/add_teacher.css' %}">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <header class="topbar">
+        <div class="brand">
+            <h2>SafeSchool</h2>
+            <span>School Management System</span>
+        </div>
+
+        <div class="admin-label">School Admin</div>
+    </header>
+
+    <main class="main-content">
+
+        <a href="{% url 'manage_teachers' %}" class="back-link">
+            ← Back to Teachers
+        </a>
+
+        <div class="page-heading">
+            <h1>Add New Teacher</h1>
+            <p>Create a teacher account for your school.</p>
+        </div>
+
+        <form method="POST" class="form-card">
+            {% csrf_token %}
+
+            <div class="form-section">
+                <h3>Personal Information</h3>
+                <p>Enter the teacher's personal details.</p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                        {{ form.first_name }}
+                        {{ form.first_name.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                        {{ form.last_name }}
+                        {{ form.last_name.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">Email Address</label>
+                        {{ form.email }}
+                        {{ form.email.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+                        {{ form.phone }}
+                        {{ form.phone.errors }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Login Information</h3>
+                <p>Create login credentials for the teacher.</p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="{{ form.username.id_for_label }}">Username</label>
+                        {{ form.username }}
+                        {{ form.username.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.password1.id_for_label }}">Password</label>
+                        {{ form.password1 }}
+                        {{ form.password1.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                        {{ form.password2 }}
+                        {{ form.password2.errors }}
+                    </div>
+                </div>
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="error-message">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-actions">
+                <a href="{% url 'manage_teachers' %}" class="cancel-button">
+                    Cancel
+                </a>
+
+                <button type="submit" class="submit-button">
+                    Create Teacher Account
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+</html>
